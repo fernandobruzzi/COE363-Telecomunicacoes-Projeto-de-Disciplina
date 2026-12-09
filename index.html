@@ -53,7 +53,12 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .meter{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:.25rem 0}.meter i{display:block;height:100%;background:var(--lime)}
 .alerta{border:1px solid var(--red);background:var(--redbg);border-radius:6px;padding:.4rem .6rem;font-size:.8rem;margin:.45rem 0}
 .mlist-scroll{max-height:9.5rem;overflow-y:auto;padding-right:.2rem;margin-top:.35rem}
-/* passos do mês */
+/* trilha e passos do mês */
+.trilha{display:flex;gap:.25rem;margin-bottom:.45rem;overflow-x:auto}
+.m-no{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:.2rem;padding:.2rem .3rem;border-radius:99px;border:1px solid var(--line);background:var(--panel2);font-family:"Space Mono",monospace;font-size:.62rem;color:var(--mute);white-space:nowrap}
+.m-no.ok{border-color:var(--green);color:var(--green);background:var(--panel)}
+.m-no.atu{border-color:var(--lime);color:var(--acc);font-weight:700}
+.aviso-ok{border:1px solid var(--green);background:var(--panel);border-radius:6px;padding:.45rem .65rem;font-size:.82rem;margin:0 0 .5rem;color:var(--ink)}
 .steps{display:flex;gap:.35rem;margin-bottom:.65rem;font-family:"Space Mono",monospace;font-size:.66rem;text-transform:uppercase;letter-spacing:.08em}
 .step{flex:1;text-align:center;padding:.28rem .4rem;border-radius:6px;border:1px solid var(--line);color:var(--mute);background:var(--panel2)}
 .step.on{border-color:var(--lime);background:var(--lime);color:var(--on-lime);font-weight:700}
@@ -61,6 +66,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 /* carta */
 .cena-bar{display:flex;align-items:center;gap:.75rem;padding:.7rem .95rem;
  background:radial-gradient(ellipse at 18% 120%,#2E7D4F 0%,#123524 55%,#0B1711 100%);color:#EEF3EC;position:relative;overflow:hidden}
+.cena-bar.marco{background:radial-gradient(ellipse at 18% 120%,#8A6B16 0%,#2F260A 55%,#141108 100%)}
 .cena-bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.04) 46px 47px);pointer-events:none}
 .cena-ico{font-size:2.2rem;line-height:1;flex:none;z-index:1}
 .cena-txt{flex:1;min-width:0;z-index:1}
@@ -189,10 +195,18 @@ const GLOSS = {
  aposta:{t:'Apostas (bets)',d:'Jogos em que se aposta dinheiro no resultado de eventos. A casa define as cotações para ter margem, então, na média, quem aposta perde. No Brasil, apostar é proibido para menores de 18 anos. Sites autorizados usam endereço terminado em bet.br e não podem oferecer bônus para quem se cadastra.',e:'Em uma aposta de cara ou coroa justa, a cotação seria 2. A casa paga 1,9. Essa diferença garante o lucro dela no longo prazo.'},
  cripto:{t:'Criptoativos',d:'Moedas e outros ativos digitais registrados em redes de computadores. O preço pode subir ou cair muito em um único dia, e não há cobertura do FGC. Muitas moedas novas perdem quase todo o valor.',e:'Uma moeda sobe 80% em uma semana e cai 85% na seguinte. Quem entrou no topo perde a maior parte.'},
  /* modo avançado */
- carteira:{t:'Carteira de investimentos',d:'Conjunto dos investimentos de uma pessoa. Uma carteira equilibrada mistura ativos que reagem de formas diferentes aos mesmos acontecimentos.',e:'Quando a Selic sobe, ações de varejo costumam cair e as de bancos costumam sofrer menos.'}
+ carteira:{t:'Carteira de investimentos',d:'Conjunto dos investimentos de uma pessoa. Uma carteira equilibrada mistura ativos que reagem de formas diferentes aos mesmos acontecimentos.',e:'Quando a Selic sobe, ações de varejo costumam cair e as de bancos costumam sofrer menos.'},
+ /* extensão Jogo da Vida */
+ custo_oport:{t:'Custo de oportunidade',d:'Aquilo de que você abre mão quando escolhe um caminho em vez de outro. Toda decisão financeira tem um custo visível e outro invisível.',e:'Pagar R$ 150 por mês em um curso reduz a sobra agora, mas pode elevar sua renda pelos próximos anos.'},
+ mei:{t:'MEI (Microempreendedor Individual)',d:'Modelo simplificado de CNPJ para quem trabalha por conta própria dentro do limite anual de faturamento. Paga um valor mensal fixo (DAS) que já inclui contribuição básica ao INSS.',e:'Pagando o DAS de cerca de R$ 80 por mês em dia, você emite nota fiscal e mantém cobertura básica do INSS.'},
+ aluguel:{t:'Aluguel e caução',d:'Valor mensal pago para morar em um imóvel de outra pessoa. A caução é uma garantia paga no início do contrato, em geral de até 3 meses de aluguel, devolvida ao fim se o imóvel estiver em ordem.',e:'Um aluguel de R$ 600 com caução exige dinheiro guardado antes da mudança e aumenta suas despesas fixas todo mês.'},
+ divisao:{t:'Finanças a dois',d:'Forma de dividir despesas de casa quando duas pessoas moram juntas. Dividir proporcionalmente à renda costuma ser mais justo do que 50/50 quando os salários são muito diferentes.',e:'Se um ganha R$ 2.000 e o outro R$ 1.000, dividir 50/50 pesa o dobro no orçamento de quem ganha menos.'},
+ irpf:{t:'Imposto de Renda (IRPF)',d:'Declaração anual de rendimentos e bens à Receita Federal. Quem recebe abaixo da faixa de isenção em geral não paga imposto, mas pode precisar declarar se atingir outros critérios, como operações na bolsa acima dos limites.',e:'Usar a declaração pré-preenchida reduz erros de digitação e o risco de cair na malha fina.'},
+ capitalizacao:{t:'Título de capitalização',d:'Produto vendido por bancos que mistura economia forçada com sorteios. Rende menos que a renda fixa comum, costuma perder para a inflação e devolve menos do que você colocou se resgatar antes do prazo.',e:'Guardar R$ 100 por mês no Tesouro Selic rende mais e permite sacar quando precisar, sem multa.'},
+ ativo_passivo:{t:'Ativo e passivo',d:'Ativo é o que coloca dinheiro no seu bolso ou ajuda a gerar renda. Passivo é o que gera despesas contínuas para ser mantido.',e:'Um computador usado para freelas pode gerar renda (ativo). Uma moto traz custos mensais de combustível, IPVA e manutenção (passivo).'}
 };
 const PERFIS=[{id:'aprendiz',nome:'Jovem aprendiz',renda:850,contas:560,d:'Meio período, transporte pago'},{id:'estagio',nome:'Estágio',renda:1300,contas:880,d:'Bolsa com auxílio-transporte'},{id:'clt',nome:'Primeiro emprego',renda:1400,contas:950,d:'Salário mínimo, já com descontos'}];
-const OBJ=[{id:'celular',nome:'Celular novo',v:1800,d:'Carreira curta'},{id:'viagem',nome:'Viagem com amigos',v:2800,d:'Carreira média'},{id:'setup',nome:'Setup de estudos',v:3600,d:'Notebook, cadeira e fone'},{id:'moto',nome:'Moto usada',v:7500,d:'Carreira longa'}];
+const OBJ=[{id:'celular',nome:'Celular novo',v:1800,d:'Carreira curta'},{id:'viagem',nome:'Viagem com amigos',v:2800,d:'Carreira média'},{id:'setup',nome:'Setup de estudos',v:3600,d:'Notebook, cadeira e fone'},{id:'moto',nome:'Moto usada',v:7500,d:'Carreira longa'},{id:'jornada',nome:'Jornada da Vida',v:1800,d:'3 metas: Celular → Setup → Moto',jornada:['celular','setup','moto']}];
 const NIVEIS=[[80,'Lenda'],[70,'Craque'],[60,'Destaque'],[50,'Titular'],[0,'Promessa']];
 /* cheque, reserva, cdb e prev são taxas mensais. selic é a taxa anual inicial do modo avançado. lazer é a fração da renda gasta no lazer do mês. */
 const REF={cheque:.08,reserva:.0085,cdb:.0096,prev:.006,max:3,selic:14,lazer:.08,prazo:96};
@@ -364,9 +378,53 @@ const CARTAS={
   li:'Promessa de multiplicar rápido, com pressa para entrar, é sinal de risco extremo ou de golpe. Se for investir em criptoativos, que seja pouco, depois da reserva, com dinheiro que você aceita perder.',
   ops:[{r:'Colocar R$ 300 antes que suba mais',p:20,ok(){S.conta+=300;return 'Dobrou e você vendeu. Foi sorte. A maioria das moedas desse tipo perde quase todo o valor em meses.';},bad(){pagar(300);S.conta+=45;return 'A moeda caiu 85% depois que os perfis famosos venderam. Sobraram R$ 45.';}},
    {r:'Colocar R$ 30 que você aceita perder',p:20,ok(){S.conta+=30;return 'Dobrou. Foi pouco dinheiro, então nem o ganho nem a perda mudariam o seu mês.';},bad(){pagar(25);return 'Caiu 85%. Você perdeu R$ 25, um valor que não muda o seu mês.';}},
-   {r:'Não entrar',p:100,ok(){return 'Ficar de fora de uma euforia raramente é o erro.';}}]}
+   {r:'Não entrar',p:100,ok(){return 'Ficar de fora de uma euforia raramente é o erro.';}}]},
+ /* ---- extensão Jogo da Vida: encruzilhadas e casas especiais ---- */
+ marco_estudo:{nv:1,marco:true,once:true,m:[0,1,2],mais:['mei','fixa'],e:'🎓',tag:'Encruzilhada · Formação',t:'Qual caminho seguir na carreira?',termo:'custo_oport',
+  x:()=>'Você chegou ao primeiro grande marco da carreira. Pode investir em formação, empreender por conta própria ou manter o foco total no objetivo atual.',
+  li:'Toda escolha tem custo de oportunidade. Estudar reduz a sobra hoje para aumentar a renda depois. Abrir MEI traz receita extra, mas exige disciplina com imposto e contas.',
+  ops:[{r:'Fazer curso técnico por 6 meses (R$ 150/mês)',p:100,ok(){parcelar('Curso técnico',150,6);S.curso={m:6,bonus:.2};S.marcos.estudo='Curso técnico';return 'Você se matriculou em 6 parcelas de R$ 150. Ao concluir o curso em 6 meses, sua renda mensal sobe 20% permanentemente.';}},
+   {r:'Abrir MEI para serviços extras (DAS de R$ 80/mês)',p:100,ok(){S.mei=true;S.renda+=220;S.contas+=80;S.marcos.estudo='MEI';return 'Você abriu um MEI. Entram R$ 220 extras por mês e o DAS fixo de R$ 80 entrou nas suas contas. Lembre de separar o dinheiro do negócio.';}},
+   {r:'Seguir no trabalho atual e focar na reserva',p:100,ok(){S.marcos.estudo='Foco na reserva';return 'Sem custos novos. Sua sobra mensal continua livre para fortalecer a reserva e alcançar o objetivo mais cedo.';}}]},
+ marco_moradia:{nv:1,marco:true,once:true,m:()=>(S.renda-S.contas)>=750?[0,1,2]:[0,1],mais:['fixa','orcamento'],e:'🏠',tag:'Encruzilhada · Moradia',t:'Hora de decidir onde morar',termo:'aluguel',
+  x:()=>'Surgiu a chance de sair de casa. Morar por conta própria traz autonomia, mas aumenta as contas fixas todo mês e exige caução na entrada.',
+  li:'Uma referência comum é não comprometer mais de 30% da renda com moradia. Subir demais a despesa fixa trava o orçamento por anos.',
+  ops:[{r:'Continuar com a família e ajudar com R$ 150/mês',p:100,ok(){S.contas+=150;S.marcos.moradia='Com a família';return 'Suas contas fixas subiram R$ 150. Com custo menor, seu patrimônio continua crescendo em bom ritmo.';}},
+   {r:'Dividir apê com amigos (+R$ 320/mês e R$ 320 de caução)',p:100,ok(){pagar(320);S.contas+=320;bem(15);S.bemRed=2;S.marcos.moradia='Apê dividido';return 'Você pagou R$ 320 de caução e suas contas fixas subiram R$ 320/mês. Com mais autonomia, seu bem-estar cai mais devagar.';}},
+   {r:'Alugar quitinete sozinho (+R$ 600/mês e R$ 600 de caução)',p:100,ok(){pagar(600);S.contas+=600;bem(20);S.bemRed=3;S.marcos.moradia='Quitinete';return 'Você pagou R$ 600 de caução e suas contas fixas subiram R$ 600/mês. Autonomia alta, mas o orçamento ficou bem mais apertado.';}}]},
+ marco_vida2:{nv:1,marco:true,once:true,m:[0,2],mais:['orcamento','fixa'],e:'🤝',tag:'Encruzilhada · Vida a dois',t:'Morar junto e dividir as contas?',termo:'divisao',
+  x:()=>'Você e seu par pensam em dividir o mesmo teto. As rendas são diferentes, e precisam combinar como pagar as despesas da casa.',
+  li:'Quando as rendas são diferentes, dividir as despesas proporcionalmente evita sobrecarregar quem ganha menos. Combinar regras antes evita conflitos.',
+  ops:[{r:'Morar junto dividindo contas proporcionalmente à renda',p:100,ok(){S.contas=Math.max(300,S.contas-160);bem(12);S.marcos.vida2='Proporcional';return 'Cada um paga conforme o que ganha. Suas contas fixas caíram R$ 160 por mês e o bem-estar subiu.';}},
+   {r:'Morar junto dividindo tudo 50/50',p:100,ok(){S.contas=Math.max(300,S.contas-60);bem(4);S.marcos.vida2='50/50';return 'Suas contas caíram só R$ 60 porque a divisão meio a meio pesou mais para quem ganha menos.';}},
+   {r:'Manter moradia e contas separadas por enquanto',p:100,ok(){S.marcos.vida2='Separadas';return 'Cada um segue cuidando do próprio orçamento até alcançar o objetivo.';}}]},
+ ir_anual:{nv:2,once:true,cond:()=>S.mes>=12,m:[0,1],mais:['liquido','iracoes'],e:'🧾',tag:'Casa do imposto',t:'Prazo da declaração do Imposto de Renda',termo:'irpf',
+  x:()=>'Chegou a temporada do IRPF. Mesmo quem ganha abaixo da faixa de isenção precisa conferir se atingiu algum critério de obrigatoriedade.',
+  li:'Conferir a obrigatoriedade e usar a declaração pré-preenchida evita erros e multas. Atrasar quando se é obrigado gera multa mínima de R$ 165.',
+  ops:[{r:'Conferir as regras e declarar no prazo se precisar',p:100,ok(){S.sab++;return 'Você conferiu seus informes de rendimento e ficou em dia com a Receita Federal, sem multa.';}},
+   {r:'Usar a declaração pré-preenchida da Receita Federal',p:100,ok(){S.sab++;return 'Os dados já vieram preenchidos pelos bancos e empregador. Você só conferiu e enviou sem erros.';}},
+   {r:'Ignorar o prazo e deixar para depois',p:40,ok(){return 'Desta vez você era isento e não precisava entregar. Mas contar com a sorte na Receita é arriscado.';},bad(){pagar(165);return 'Você estava obrigado a declarar e atrasou. Pagou a multa mínima de R$ 165.';}}]},
+ mei_das:{nv:1,once:true,cond:()=>S.mei,m:[0],mais:['inss','orcamento'],e:'📋',tag:'Negócio próprio',t:'Contas do MEI misturadas',termo:'mei',
+  x:()=>'O dinheiro dos seus serviços extras está caindo na mesma conta pessoal e o boleto do DAS vence esta semana.',
+  li:'Separar conta pessoal e conta do negócio mostra se o trabalho realmente dá lucro. Pagar o DAS em dia mantém o CNPJ regular e os direitos do INSS.',
+  ops:[{r:'Separar as contas e pagar o DAS em dia',p:100,ok(){S.sab++;return 'Com contas separadas, você sabe exatamente quanto sobra de lucro e mantém seu INSS em dia.';}},
+   {r:'Misturar tudo e pagar o DAS quando lembrar',p:45,ok(){return 'Desta vez pagou no prazo, mas sem saber se o negócio deu lucro de verdade.';},bad(){pagar(45);return 'O boleto venceu sem você notar. Pagou R$ 45 extras em multa e juros.';}},
+   {r:'Pular o DAS por 3 meses para sobrar mais',p:0,bad(){S.pend+=260;return 'A dívida acumulou com juros e você perdeu a cobertura do INSS até regularizar. Voltam R$ 260 no próximo mês.';}}]},
+ capit:{nv:2,once:true,m:[1,2],mais:['inflacao','tesouro'],e:'🎟️',tag:'Gerente do banco',t:'"Guarde R$ 100 e concorra a prêmios"',termo:'capitalizacao',
+  x:()=>'O banco oferece um título de capitalização de R$ 100 por mês durante 24 meses, com sorteios mensais. Se sacar antes, devolvem só parte do valor.',
+  li:'Título de capitalização não é investimento. Rende menos que a renda fixa e prende seu dinheiro com penalidade no resgate antecipado.',
+  ops:[{r:'Assinar o título de R$ 100 por mês',p:10,ok(){S.conta+=400;S.contas+=100;return 'Você deu muita sorte e ganhou R$ 400 no sorteio, mas agora tem R$ 100 presos todo mês rendendo abaixo da inflação.';},bad(){S.contas+=100;return 'Você entrou em um compromisso de R$ 100 por mês. O valor rende menos que a inflação e tem multa se cancelar antes.';}},
+   {r:'Recusar e manter o foco no Tesouro Selic',p:100,ok(){return 'Boa escolha. No Tesouro Selic o dinheiro rende mais e fica disponível quando você precisar.';}},
+   {r:'Recusar e mandar R$ 100 para a reserva hoje',p:100,ok(){const v=Math.min(100,Math.max(0,S.conta));if(v>0){S.conta-=v;depReserva(v);return brl(v)+' foram para a reserva, rendendo de verdade e com saque imediato.';}return 'Você recusou o título. Sem sobra na conta hoje, mas evitou um custo fixo ruim.';}}]},
+ plano_saude:{nv:2,m:[0,1],mais:['reserva','seguro'],e:'🩺',tag:'Saúde',t:'Dor de dente inesperada',termo:'ativo_passivo',
+  x:()=>'Uma dor forte apareceu no meio da semana. Uma consulta particular com procedimento custa R$ 240 à vista, ou um pacote parcelado em 6x de R$ 80.',
+  li:'Saúde é prioridade e é exatamente para emergências assim que serve a reserva. Parcelar pacotes caros quando há reserva ou SUS compromete os meses seguintes.',
+  ops:[{r:'Pagar a consulta particular de R$ 240 com sua reserva',p:100,ok(){pagar(240);bem(6);return 'Resolvido na hora, sem juros e sem parcelas para os próximos meses.';}},
+   {r:'Buscar atendimento no SUS e preservar a reserva',p:65,ok(){bem(4);return 'Você conseguiu atendimento gratuito no posto de saúde e manteve sua reserva intacta.';},bad(){pagar(90);return 'O atendimento demorou alguns dias e você precisou gastar R$ 90 com remédios até resolver.';}},
+   {r:'Parcelar o pacote particular em 6x de R$ 80',p:100,ok(){parcelar('Dentista',80,6);bem(6);return 'Você resolveu, mas vai pagar R$ 480 no total em 6 parcelas de R$ 80, o dobro do valor à vista.';}}]}
 };
 const FIXAS=['orc','inf','tela','golpe','cdb','bolsa'];
+const MARCOS={7:'marco_estudo',11:'marco_moradia',16:'marco_vida2'};
 
 /* ============ 2. MOTOR ============ */
 const brl=v=>(v<-.5?'− ':'')+'R$ '+Math.abs(Math.round(v)).toLocaleString('pt-BR');
@@ -415,12 +473,15 @@ const nivel=s=>NIVEIS.find(n=>s>=n[0])[1];
 const snap=()=>({Conta:S.conta,Reserva:S.reserva,CDB:cdbV(),'Ações':acoes(),'Previdência':S.prev,'Dívidas':dividas(),'Bem-estar':S.bem,'Contas fixas':S.contas,Renda:S.renda});
 const abrirMes=()=>{S.log=[['Renda do mês',S.renda],['Contas fixas',-S.contas]];S.mv=[];S.lazer=false;S.dest=null;S.parcPg=0;};
 function novo(nome,p,o,dif,av){p=PERFIS.find(x=>x.id===p)||PERFIS[0];o=OBJ.find(x=>x.id===o)||OBJ[0];
- S={v:4,nome:nome||'Você',pid:p.id,perfil:p.nome,dif:DIFS.some(d=>d.id===dif)?dif:'normal',av:!!av,renda:p.renda,contas:p.contas,obj:{id:o.id,n:o.nome,v:o.v,v0:o.v},contas0:p.contas,mes:1,
+ const jIds=o.jornada?o.jornada.slice():[],o0=jIds.length?OBJ.find(x=>x.id===jIds[0])||OBJ[0]:o;
+ S={v:5,nome:nome||'Você',pid:p.id,perfil:p.nome,dif:DIFS.some(d=>d.id===dif)?dif:'normal',av:!!av,renda:p.renda,contas:p.contas,obj:{id:o0.id,n:o0.nome,v:o0.v,v0:o0.v},contas0:p.contas,mes:1,
   conta:p.renda-p.contas,reserva:0,resIdade:0,cart:{},aloc:['energia','banco','agro'],var:{},cdb:null,prev:0,parc:[],parcPg:0,selic:REF.selic,seguro:false,
+  marcos:{},curso:null,mei:false,bemRed:0,jornada:jIds.slice(1),conquistas:[],jModo:jIds.length>0,aviso:'',
   bem:70,vermelho:0,pend:0,sab:0,golpe:0,juros:0,rend:0,ir:0,divs:0,cob:0,vistos:[],usadas:[],lib:{r:false,a:false},hist:[],fase:'carta',carta:null,res:null,fech:null,fim:null,tmp:0};
  abrirMes();puxar();}
-function puxar(){let id=FIXAS[S.mes-1];const nv=D().nv;
- const livres=()=>Object.keys(CARTAS).filter(k=>{const c=CARTAS[k];return !FIXAS.includes(k)&&(c.nv||1)<=nv&&!S.usadas.includes(k)&&(!c.cond||c.cond());});
+function puxar(){let id=FIXAS[S.mes-1];const nv=D().nv,mIds=Object.values(MARCOS);
+ if(!id&&MARCOS[S.mes]&&!S.usadas.includes(MARCOS[S.mes]))id=MARCOS[S.mes];
+ const livres=()=>Object.keys(CARTAS).filter(k=>{const c=CARTAS[k];return !FIXAS.includes(k)&&!mIds.includes(k)&&(c.nv||1)<=nv&&!S.usadas.includes(k)&&(!c.cond||c.cond());});
  if(!id){let pool=livres();if(!pool.length){S.usadas=S.usadas.filter(k=>CARTAS[k]&&CARTAS[k].once);pool=livres();}id=pool.length?pool[Math.floor(Math.random()*pool.length)]:'promo';}
  const c=CARTAS[id];S.usadas.push(id);S.carta=id;S.fase='carta';S.res=null;S.novoTermo=!S.vistos.includes(c.termo);if(c.pre)c.pre();ver([c.termo,...maisDe(c)]);}
 function decidir(i){if(S.fase!=='carta')return;const c=CARTAS[S.carta],o=c.ops[i];if(!o)return;
@@ -458,30 +519,41 @@ function fecharMes(){if(S.fase!=='sobra'||!S.dest)return;
  const ids=Object.keys(S.cart);if(ids.length){const mk=.045*gauss();let tot=0,dv=0;
   ids.forEach(id=>{const e=EMP[id]||CESTA,v0=S.cart[id],r=Math.max(-.35,Math.min(.4,e.mu+e.beta*mk+e.vol*gauss()+e.sel*dSel));S.cart[id]=v0*(1+r);S.var[id]=r;tot+=v0*r;dv+=v0*e.div;});
   S.rend+=tot;L.push(['Variação das ações no mês',tot]);if(dv>=.5){S.conta+=dv;S.divs+=dv;S.rend+=dv;L.push(['Dividendos recebidos, isentos de IR',dv]);}}
- bem(-dif.bem);if(S.bem<20){gasto('Compra por impulso, por falta de lazer',S.renda*.15);bem(25);}
+ bem(-Math.max(4,dif.bem-(S.bemRed||0)));if(S.bem<20){gasto('Compra por impulso, por falta de lazer',S.renda*.15);bem(25);}
+ if(S.curso&&S.curso.m>0){S.curso.m--;if(S.curso.m===0){const inc=Math.round(S.renda*S.curso.bonus);S.renda+=inc;S.nota.push('Curso técnico concluído! Sua renda mensal subiu '+brl(inc)+' permanentemente.');}}
  const ip=dif.inf[0]+Math.random()*(dif.inf[1]-dif.inf[0]),sub=S.obj.v*ip;S.obj.v+=sub;
  S.vermelho=S.conta<0?S.vermelho+1:0;
  const R=S.res;S.hist.push({m:S.mes,id:S.carta,i:R.i,t:CARTAS[S.carta].t,r:R.r,rec:R.rec,bom:R.bom,ok:R.ok,sorte:R.sorte,s:score(),p:pat()});
  S.fech={m:S.mes,L,mv:M,sub,nota:S.nota};S.fase='fech';if(S.vermelho>=REF.max)S.fim='derrota';else if(S.mes>=REF.prazo)S.fim='tempo';}
 function cobrarParcelas(){S.parc.forEach(p=>{S.conta-=p.v;p.m--;S.parcPg+=p.v;S.mv.push(['Parcela de '+p.n.toLowerCase()+', '+(p.t-p.m)+' de '+p.t,p.v]);});S.parc=S.parc.filter(p=>p.m>0);}
-function proximo(){if(S.fase!=='fech')return;if(S.fim){S.fase='fim';return;}S.mes++;S.conta+=S.renda-S.contas;abrirMes();cobrarParcelas();puxar();}
+function proximo(){if(S.fase!=='fech')return;if(S.fim){S.fase='fim';return;}S.aviso='';S.mes++;S.conta+=S.renda-S.contas;abrirMes();cobrarParcelas();puxar();}
 function comprar(){if(!podeComprar())return;let v=S.obj.v;const c=Math.min(v,Math.max(0,S.conta));S.conta-=c;v-=c;const r=Math.min(v,S.reserva);S.reserva-=r;v-=r;
- if(v>0){const t=acoes();mulAcoes(t>0?Math.max(0,(t-v)/t):0);}S.fim='vitoria';S.fase='fim';registrar();}
+ if(v>0){const t=acoes();mulAcoes(t>0?Math.max(0,(t-v)/t):0);}
+ if(S.jornada&&S.jornada.length){S.conquistas.push(S.obj.n);ver(['ativo_passivo']);
+  let extra='';if(S.obj.id==='setup'){S.renda+=120;extra=' Como ativo produtivo, ele liberou +R$ 120/mês com freelas.';}
+  const nid=S.jornada.shift(),nxt=OBJ.find(x=>x.id===nid)||OBJ[OBJ.length-2];
+  S.aviso='🏆 '+S.obj.n+' conquistado!'+extra+' Próxima meta da Jornada: '+nxt.nome+' ('+brl(nxt.v)+').';
+  S.obj={id:nxt.id,n:nxt.nome,v:nxt.v,v0:nxt.v};return;}
+ if(S.jModo)S.conquistas.push(S.obj.n);
+ S.fim='vitoria';S.fase='fim';registrar();}
 /* Progresso entre carreiras, guardado à parte do save da partida */
 const KP='primeiro-extrato-progresso';
 function progresso(){try{return JSON.parse(localStorage.getItem(KP))||{};}catch(e){return {};}}
 function registrar(){try{const p=progresso(),d=p[S.dif]||{v:0,melhor:0};d.v++;d.melhor=Math.max(d.melhor,score());p[S.dif]=d;localStorage.setItem(KP,JSON.stringify(p));}catch(e){}}
-/* Saves. Converte saves da versão 3 e descarta estados corrompidos. */
-function migrar(s){if(!s||s.v!==3)return null;const p=PERFIS.find(x=>x.nome===s.perfil)||PERFIS[2],o=OBJ.find(x=>x.nome===s.obj.n)||OBJ[0];
- Object.assign(s,{v:4,contas0:p.contas,pid:p.id,dif:'normal',av:false,resIdade:0,cart:s.acoes>0?{cesta:s.acoes}:{},aloc:['energia','banco','agro'],var:{},prev:0,parc:[],parcPg:0,selic:REF.selic,seguro:false,ir:0,divs:0});
- delete s.acoes;s.obj.id=o.id;if(s.cdb)s.cdb.g=0;
- const fix=h=>{const c=CARTAS[h.id||s.carta];if(!c)return;h.r=h.r||rot(c.ops[h.i]);h.rec=c.m.map(j=>rot(c.ops[j]));h.bom=c.m.includes(h.i);};
- const ant=S;S=s;try{s.hist.forEach(fix);if(s.res)fix(Object.assign(s.res,{id:s.carta}));}finally{S=ant;}return s;}
+/* Saves. Converte saves das versões 3 e 4 para 5 e descarta estados corrompidos. */
+function migrar(s){if(!s)return null;
+ if(s.v===3){const p=PERFIS.find(x=>x.nome===s.perfil)||PERFIS[2],o=OBJ.find(x=>x.nome===s.obj.n)||OBJ[0];
+  Object.assign(s,{v:4,contas0:p.contas,pid:p.id,dif:'normal',av:false,resIdade:0,cart:s.acoes>0?{cesta:s.acoes}:{},aloc:['energia','banco','agro'],var:{},prev:0,parc:[],parcPg:0,selic:REF.selic,seguro:false,ir:0,divs:0});
+  delete s.acoes;s.obj.id=o.id;if(s.cdb)s.cdb.g=0;
+  const fix=h=>{const c=CARTAS[h.id||s.carta];if(!c)return;h.r=h.r||rot(c.ops[h.i]);h.rec=recDe(c).map(j=>rot(c.ops[j]));h.bom=recDe(c).includes(h.i);};
+  const ant=S;S=s;try{s.hist.forEach(fix);if(s.res)fix(Object.assign(s.res,{id:s.carta}));}finally{S=ant;}}
+ if(s.v===4){Object.assign(s,{v:5,marcos:{},curso:null,mei:false,bemRed:0,jornada:[],conquistas:[],jModo:false,aviso:''});}
+ return s.v===5?s:null;}
 function valido(s){const n=x=>typeof x==='number'&&isFinite(x);
- return !!s&&s.v===4&&['conta','reserva','renda','contas','bem','mes','prev','pend','selic'].every(k=>n(s[k]))&&s.obj&&n(s.obj.v)&&!!CARTAS[s.carta]&&s.cart&&Object.values(s.cart).every(n)&&Array.isArray(s.parc)&&Array.isArray(s.hist)&&(!s.cdb||n(s.cdb.v));}
+ return !!s&&s.v===5&&['conta','reserva','renda','contas','bem','mes','prev','pend','selic'].every(k=>n(s[k]))&&s.obj&&n(s.obj.v)&&!!CARTAS[s.carta]&&s.cart&&Object.values(s.cart).every(n)&&Array.isArray(s.parc)&&Array.isArray(s.hist)&&(!s.cdb||n(s.cdb.v))&&!!s.marcos&&Array.isArray(s.conquistas)&&Array.isArray(s.jornada);}
 
 /* ============ 3. INTERFACE ============ */
-const UI={p:null,o:null,nome:'',dif:'normal',av:false};const K='primeiro-extrato-v4';
+const UI={p:null,o:null,nome:'',dif:'normal',av:false};const K='primeiro-extrato-v5';
 const el=i=>document.getElementById(i);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const salvar=()=>{try{localStorage.setItem(K,JSON.stringify(S));}catch(e){}};
@@ -498,10 +570,12 @@ function ficha(){const s=score(),pr=Math.max(0,Math.min(100,Math.floor(pat()/S.o
  (dv>=.5?'<div><span class="lb">Dívidas</span><b class="neg">'+brl(dv)+'</b></div>':'')+'</div>';
  if(S.parc.length)h+='<p class="sm mute" style="margin:.35rem 0 0">Parcelas: '+brl(parcMes())+'/mês ('+S.parc.map(p=>p.n+' '+p.m+'x').join(', ')+')</p>';
  if(S.av&&Object.keys(S.cart).length)h+='<details style="margin-top:.45rem"><summary>Empresas na carteira ('+Object.keys(S.cart).length+')</summary>'+Object.keys(S.cart).map(k=>'<div class="emp"><span>'+(EMP[k]?EMP[k].n:'Ações')+(S.var[k]!==undefined?' '+vr(S.var[k]):'')+'</span><b>'+brl(S.cart[k])+'</b></div>').join('')+'</details>';
- h+='<div class="bar-row"><span class="lb">Bem-estar</span><b class="sm">'+Math.round(S.bem)+'/100</b></div><div class="meter"><i style="width:'+S.bem+'%"></i></div><p class="sm mute" style="margin:0">−'+D().bem+'/mês · abaixo de 20 gera impulso</p>'+
+ h+='<div class="bar-row"><span class="lb">Bem-estar</span><b class="sm">'+Math.round(S.bem)+'/100</b></div><div class="meter"><i style="width:'+S.bem+'%"></i></div><p class="sm mute" style="margin:0">−'+Math.max(4,D().bem-(S.bemRed||0))+'/mês · abaixo de 20 gera impulso</p>'+
  (S.vermelho?'<div class="alerta neg"><b>'+S.vermelho+' de '+REF.max+' meses no vermelho.</b> No '+REF.max+'.º a carreira acaba.</div>':'')+
  (S.mes>REF.prazo-12&&!S.fim?'<div class="alerta neg">Faltam '+(REF.prazo-S.mes+1)+' meses para o prazo de '+REF.prazo/12+' anos.</div>':'')+
- '<div class="bar-row"><span class="lb">Objetivo · '+S.obj.n+'</span><b class="sm">'+pr+'%</b></div><div class="meter"><i style="width:'+pr+'%"></i></div><p class="sm mute" style="margin:0">Patrimônio '+brl(pat())+' de '+brl(S.obj.v)+'</p>'+(pode?'<p style="margin:.55rem 0 0"><button class="btn w" data-a="comprar">Comprar '+S.obj.n.toLowerCase()+'</button></p>':'')+
+ '<div class="bar-row"><span class="lb">'+(S.jModo?'Jornada ('+(S.conquistas.length+1)+'/3)':'Objetivo')+' · '+S.obj.n+'</span><b class="sm">'+pr+'%</b></div><div class="meter"><i style="width:'+pr+'%"></i></div><p class="sm mute" style="margin:0">Patrimônio '+brl(pat())+' de '+brl(S.obj.v)+'</p>'+
+ (S.conquistas.length?'<p class="sm pos" style="margin:.25rem 0 0">✓ '+S.conquistas.join(' · ')+'</p>':'')+
+ (pode?'<p style="margin:.55rem 0 0"><button class="btn w" data-a="comprar">Comprar '+S.obj.n.toLowerCase()+'</button></p>':'')+
  (travado?'<div class="alerta neg">Patrimônio cobre o preço, mas parte está presa'+(S.cdb?' no CDB ('+(12-S.cdb.m)+'m)':'')+(S.prev>0?(S.cdb?' e':'')+' na previdência':'')+'. Faltam '+brl(S.obj.v-disponivel())+' disponíveis.</div>':'')+
  (devendo?'<div class="alerta neg">Você deve '+brl(dv)+' em parcelas e cobranças. Faltam '+brl(S.obj.v-disponivel())+' líquidos.</div>':'')+'</aside>';
  h+='<aside class="pn" style="margin-top:.75rem"><div class="ovr-top"><span class="lb">Manual</span><span class="sm mute">'+S.vistos.length+' termos</span></div><div class="mlist mlist-scroll">'+S.vistos.map(i=>'<button class="chipb" data-a="termo" data-k="'+i+'">'+GLOSS[i].t+'</button>').join('')+'</div></aside>';
@@ -510,8 +584,17 @@ function linha(){let h='<aside class="pn"><div class="ovr-top"><span class="lb">
  if(!S.fim){const m0=S.fase==='fech'?S.mes+1:S.mes;h+='<tr><td class="m">'+m0+'</td><td>'+(S.fase==='fech'?'Próximo mês':'Em aberto')+'</td><td><span class="sc q">?</span></td><td class="m">—</td></tr>';}
  for(let i=S.hist.length-1;i>=0;i--){const x=S.hist[i];h+='<tr><td class="m">'+x.m+'</td><td>'+x.t+(x.sorte?' <span class="'+(x.ok?'pos':'neg')+'">'+(x.ok?'✓':'✗')+'</span>':'')+'</td><td><span class="sc">'+x.s+'</span></td><td class="m">'+brl(x.p)+'</td></tr>';}
  return h+'</table></div></aside>';}
+function trilha(){const resOk=S.reserva>=S.contas,estOk=!!S.marcos.estudo,morOk=!!S.marcos.moradia,metaOk=S.fim==='vitoria'||S.conquistas.length>0;
+ const cls=(ok,atu)=>ok?'ok':atu?'atu':'';
+ const metaTxt=S.jModo?'🏆 '+S.conquistas.length+'/3':'🏆 Meta';
+ return '<div class="trilha" aria-label="Trilha de marcos da carreira">'+
+  '<span class="m-no ok">💵 Salário</span>'+
+  '<span class="m-no '+cls(resOk,!resOk)+'">🛡️ Reserva</span>'+
+  '<span class="m-no '+cls(estOk,S.carta==='marco_estudo')+'">🎓 Formação</span>'+
+  '<span class="m-no '+cls(morOk,S.carta==='marco_moradia')+'">🏠 Moradia</span>'+
+  '<span class="m-no '+cls(metaOk,podeComprar())+'">'+metaTxt+'</span></div>'+(S.aviso?'<div class="aviso-ok">'+S.aviso+'</div>':'');}
 function passos(){const p=S.fase==='fech'?3:S.fase==='sobra'?2:1;
- return '<div class="steps" aria-label="Etapa do mês"><span class="step '+(p===1?'on':'done')+'">1. Decisão</span><span class="step '+(p===2?'on':p>2?'done':'')+'">2. Destino</span><span class="step '+(p===3?'on':'')+'">3. Extrato</span></div>';}
+ return trilha()+'<div class="steps" aria-label="Etapa do mês"><span class="step '+(p===1?'on':'done')+'">1. Decisão</span><span class="step '+(p===2?'on':p>2?'done':'')+'">2. Destino</span><span class="step '+(p===3?'on':'')+'">3. Extrato</span></div>';}
 function centro(){const c=CARTAS[S.carta];
  if(S.fase==='fim')return fim();
  const st=passos();
@@ -544,7 +627,7 @@ function centro(){const c=CARTAS[S.carta];
   h+='<div class="setup-box"><div class="sec-h" style="margin:0"><span class="sm">'+(S.dest?'<b>Resumo:</b> '+(S.lazer?brl(lz)+' lazer · ':'Sem lazer · ')+nomes[S.dest]:'Escolha um destino acima para fechar o mês.')+'</span><button class="btn" data-a="fecharMes" '+(S.dest?'':'disabled')+'>Fechar mês '+S.mes+'</button></div></div>';
   return h+(S.lib.r?'':'<p class="sm mute" style="margin:.4rem 0 0">Novos destinos são liberados conforme a carreira avança.</p>');}
  const g=GLOSS[c.termo],ms=maisDe(c),flux='+'+brl(S.renda)+' renda<br>−'+brl(S.contas)+' fixas'+(S.parcPg>0?' · −'+brl(S.parcPg)+' parc.':'');
- let h=st+'<div class="carta"><div class="cena-bar"><span class="cena-ico" aria-hidden="true">'+c.e+'</span><div class="cena-txt"><span class="lb rod">Mês '+S.mes+'</span><span class="lb">⚡ '+c.tag+'</span><h3>'+c.t+'</h3></div><div class="cena-flux">'+flux+'</div></div>';
+ let h=st+'<div class="carta"><div class="cena-bar'+(c.marco?' marco':'')+'"><span class="cena-ico" aria-hidden="true">'+c.e+'</span><div class="cena-txt"><span class="lb rod">Mês '+S.mes+'</span><span class="lb">'+(c.marco?'🔀 ':'⚡ ')+c.tag+'</span><h3>'+c.t+'</h3></div><div class="cena-flux">'+flux+'</div></div>';
  if(S.fase==='res'){const r=S.res;h+='<div class="res '+(r.sorte&&!r.ok?'bad':'')+'" role="status"><div class="ovr-top"><span class="lb">Resultado</span>'+(r.sorte?'<span class="chip"><b class="'+(r.ok?'up':'dn')+'">'+(r.ok?'Deu certo':'Deu errado')+'</b></span>':'')+'</div><h3>'+r.r+'</h3><p>'+r.txt+'</p><div class="chips">'+
   r.d.map(d=>'<span class="chip">'+d[0]+' <b class="'+((d[1]>0)!==(d[0]==='Contas fixas'||d[0]==='Dívidas')?'up':'dn')+'">'+(d[1]>0?'+ ':'− ')+(d[0]==='Bem-estar'||d[0]==='Saúde financeira'?Math.abs(d[1]):'R$ '+Math.abs(d[1]).toLocaleString('pt-BR'))+'</b></span>').join('')+(r.d.length?'':'<span class="chip">Nenhum valor mudou</span>')+
   '</div><div class="conc"><span class="lb a">O que isso ensina</span><p>'+c.li+'</p></div><button class="btn w" data-a="seguir">Continuar →</button></div></div>';return h;}
@@ -557,9 +640,10 @@ function proxima(){const v=S.fim==='vitoria',di=DIFS.findIndex(d=>d.id===S.dif),
  const d=DIFS[Math.min(DIFS.length-1,di+1)],o=OBJ[Math.min(OBJ.length-1,oi+1)];return {dif:d.id,o:o.id,t:'Próxima: '+d.nome+' · '+o.nome};}
 function fim(){const v=S.fim==='vitoria',tempo=S.fim==='tempo',s=score(),er=S.hist.filter(h=>!h.bom),az=S.hist.filter(h=>h.sorte&&!h.ok&&h.bom),nx=proxima();
  const kpis=[['Meses',S.mes+(S.mes===1?' mês':' meses')],['Saúde final',s+' ('+nivel(s)+')'],['Recomendadas',(S.hist.length-er.length)+' de '+S.hist.length],['Contas fixas',brl(S.contas0)+' → '+brl(S.contas)],['Sobra final',brl(S.renda-S.contas-parcMes())],['Rendimentos',brl(S.rend)],['Juros pagos',brl(S.juros)],['Golpes',brl(S.golpe)],['Inflação obj.',brl(S.obj.v-S.obj.v0)]]
-  .concat(S.av?[['IR estimado',brl(S.ir)],['Dividendos',brl(S.divs)]]:[]).concat(dividas()>=.5?[['Dívidas',brl(dividas())]]:[]);
- let h='<div class="carta"><div class="tx" style="text-align:center;padding:1.2rem 1rem;border-bottom:1px solid var(--line)"><span class="lb a">Relatório da carreira · '+D().nome+(S.av?' · Avançado':'')+'</span><h1>'+(v?'Objetivo comprado':tempo?'O prazo acabou':'Dívida fora de controle')+'</h1><p class="sm mute" style="max-width:40rem;margin:.35rem auto 0">'+(v?esc(S.nome)+' comprou '+S.obj.n.toLowerCase()+' em '+S.mes+(S.mes===1?' mês':' meses')+' com saúde financeira '+s+' (patamar '+nivel(s)+').':tempo?'Em '+REF.prazo/12+' anos o patrimônio não alcançou o objetivo. Contas fixas altas reduzem a sobra mensal diante da inflação.':'A conta fechou '+REF.max+' meses seguidos no vermelho. A 8% ao mês, a dívida cresce mais rápido que a renda.')+'</p></div><div class="tx"><div class="kpi-grid">'+
+  .concat(S.av?[['IR estimado',brl(S.ir)],['Dividendos',brl(S.divs)]]:[]).concat(S.jModo?[['Jornada',S.conquistas.length+' de 3 metas']]:[]).concat(dividas()>=.5?[['Dívidas',brl(dividas())]]:[]);
+ let h='<div class="carta"><div class="tx" style="text-align:center;padding:1.2rem 1rem;border-bottom:1px solid var(--line)"><span class="lb a">Relatório da carreira · '+D().nome+(S.av?' · Avançado':'')+'</span><h1>'+(v?(S.jModo?'Jornada concluída':'Objetivo comprado'):tempo?'O prazo acabou':'Dívida fora de controle')+'</h1><p class="sm mute" style="max-width:40rem;margin:.35rem auto 0">'+(v?esc(S.nome)+(S.jModo?' concluiu as 3 metas da Jornada ('+S.conquistas.join(', ')+')':' comprou '+S.obj.n.toLowerCase())+' em '+S.mes+(S.mes===1?' mês':' meses')+' com saúde financeira '+s+' (patamar '+nivel(s)+').':tempo?'Em '+REF.prazo/12+' anos o patrimônio não alcançou o objetivo. Contas fixas altas reduzem a sobra mensal diante da inflação.':'A conta fechou '+REF.max+' meses seguidos no vermelho. A 8% ao mês, a dívida cresce mais rápido que a renda.')+'</p></div><div class="tx"><div class="kpi-grid">'+
   kpis.map(k=>'<div class="kpi"><span class="lb">'+k[0]+'</span><b>'+k[1]+'</b></div>').join('')+'</div>';
+ if(S.jModo&&v)h+='<div class="conc"><span class="lb a">Ativo vs. passivo na vida real</span><p>O setup de estudos atuou como ativo produtivo ao gerar renda extra. Já a moto usada é um passivo: depois da compra entram custos recorrentes de combustível, IPVA, seguro e manutenção.</p></div>';
  h+='<p class="lb a" style="margin-top:.8rem">O que você errou e o que deveria ter feito</p>';
  if(!er.length)h+='<p class="sm">Nenhuma decisão fugiu do recomendado.</p>';
  er.forEach(x=>{const c=CARTAS[x.id];h+='<div class="conc"><span class="lb">Mês '+x.m+' · '+x.t+'</span><p>Escolheu <b>'+String(x.r).toLowerCase()+'</b>. Recomendado: <b>'+x.rec.map(r=>String(r).toLowerCase()).join('</b> ou <b>')+'</b>.</p>'+(c?'<p class="sm mute">'+c.li+'</p>':'')+'</div>';});
@@ -570,7 +654,7 @@ function criar(){const pg=progresso(),pk=(a,k,on,top,t,b,d)=>'<button class="pic
  return '<div class="pn inicio" style="max-width:60rem;margin:0 auto"><span class="lb a">Simulador de carreira financeira</span><h1>Da primeira renda ao primeiro objetivo</h1><p class="mute" style="max-width:38rem">Cada mês traz uma decisão. Algumas dependem de sorte, como na vida, e você não verá as chances antes de escolher. Juros, impostos e inflação seguem as regras do Brasil. Feito para quem tem 16 anos ou mais.</p>'+
  '<p class="lb" style="margin-top:1.5rem">Seu nome</p><input type="text" id="nome" maxlength="14" value="'+esc(UI.nome)+'" placeholder="Como te chamam" aria-label="Seu nome">'+
  '<p class="lb" style="margin-top:1.5rem">Propostas de renda</p><div class="cards">'+PERFIS.map(p=>pk('p',p.id,UI.p===p.id,p.d,p.nome,'<b>'+brl(p.renda)+' por mês</b>','Contas fixas '+brl(p.contas)+'. Sobram '+brl(p.renda-p.contas))).join('')+'</div>'+
- '<p class="lb">Objetivo da carreira</p><div class="cards">'+OBJ.map(o=>pk('o',o.id,UI.o===o.id,o.d,o.nome,'<b>'+brl(o.v)+'</b>')).join('')+'</div>'+
+ '<p class="lb">Objetivo da carreira</p><div class="cards">'+OBJ.map(o=>pk('o',o.id,UI.o===o.id,o.d,o.nome,'<b>'+(o.jornada?'3 metas':brl(o.v))+'</b>')).join('')+'</div>'+
  '<p class="lb">Nível de dificuldade</p><div class="cards">'+DIFS.map((d,i)=>{const r=pg[d.id];return pk('dif',d.id,UI.dif===d.id,'Nível '+(i+1),d.nome,'',d.d+(r?'<br><span class="selo">✓ Vencido '+r.v+(r.v===1?' vez':' vezes')+', melhor nota '+r.melhor+'</span>':''));}).join('')+'</div>'+
  '<p class="lb">Modo de jogo</p><div class="cards">'+pk('av','0',!UI.av,'Recomendado para começar','Padrão','','As ações são um saldo único. Rendimentos já vêm com imposto descontado e a Selic fica parada.')+pk('av','1',UI.av,'Para quem já jogou','Avançado','','Você escolhe em quais empresas investir, a Selic muda a cada reunião do Copom e o imposto de renda regressivo aparece mês a mês.')+'</div>'+
  '<p style="text-align:right"><button class="btn" data-a="comecar" '+(UI.p&&UI.o?'':'disabled')+'>Confirmar e começar</button></p><p class="sm mute">Jogo educativo. Situações, empresas e números são ilustrativos e nada aqui é recomendação de investimento. O progresso fica salvo apenas neste navegador.</p></div>';}
@@ -596,7 +680,7 @@ function agir(a,k,alvo){const nome=()=>{const i=el('nome');if(i)UI.nome=i.value;
  if(a!=='reset')UI.conf=0;if(S)salvar();render();}
 if(typeof document!=='undefined'){document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;agir(b.dataset.a,b.dataset.k,e.target);});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el('pop').innerHTML)agir('fecharPop','b');});
- try{let s=JSON.parse(localStorage.getItem(K));if(!s){s=migrar(JSON.parse(localStorage.getItem('primeiro-extrato-v3')));if(s)localStorage.removeItem('primeiro-extrato-v3');}if(valido(s))S=s;}catch(e){}render();}
+ try{let s=JSON.parse(localStorage.getItem(K));if(!s){for(const old of ['primeiro-extrato-v4','primeiro-extrato-v3']){const raw=localStorage.getItem(old);if(raw){s=migrar(JSON.parse(raw));if(s){localStorage.removeItem(old);break;}}}}if(valido(s))S=s;}catch(e){}render();}
 </script>
 </body>
 </html>
